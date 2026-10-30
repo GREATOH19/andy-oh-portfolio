@@ -8,12 +8,12 @@ import numpy as np, trimesh
 from trimesh.creation import box, cylinder
 from trimesh.boolean import difference, union
 
-W, D = 250.0, 230.0          # footprint (mm)
-H_TRAY = 60.0                # tray height; interior ~ 243 x 223 x 57
+W, D = 230.0, 150.0          # footprint (mm); tank 1:48 ~ 198 x 79 mm
+H_TRAY = 45.0                # tray height; interior ~ 223 x 143 x 42
 WALL, FLOOR = 3.5, 3.0
 SLAB = 5.0                   # plate thickness under terrain (door groove 2mm deep in underside)
 EXT, DT = 5.4, 3.0           # front door rail depth, door thickness
-DOOR_X0, DOOR_X1, SILL = 25.0, 225.0, 6.0  # door opening in the front wall, sill height
+DOOR_X0, DOOR_X1, SILL = 20.0, W-20.0, 6.0  # door opening in the front wall, sill height
 RES = 1.0                    # heightfield grid step
 rng = np.random.default_rng(45)
 
@@ -33,17 +33,17 @@ for f, a in [(0.018, 1.0), (0.041, 0.55), (0.09, 0.25)]:
 noise = (noise - noise.min())/(noise.max()-noise.min())
 
 # flat road corridor along X (tank ~212 x 84 mm), hills outside
-cy, half = D/2, 58.0
-corr = smooth((np.abs(Y-cy)-half)/38.0)
-Hh = corr*(4 + 14*noise)
+cy, half = D/2, 50.0
+corr = smooth((np.abs(Y-cy)-half)/24.0)
+Hh = corr*(3 + 7*noise)
 # gentle dirt-track ruts inside corridor
 Hh += (1-corr)*0.35*(np.sin((Y-cy)/6.0)**2)
 
 # rocks outside corridor
-for _ in range(16):
+for _ in range(30):
     rx, ry = rng.uniform(10, W-10), rng.uniform(8, D-8)
     if abs(ry-cy) < half+4: continue
-    r = rng.uniform(5, 11); ht = rng.uniform(4, 9)
+    r = rng.uniform(4, 8); ht = rng.uniform(3, 6)
     ang = rng.uniform(0, 6.28)
     dx, dy = X-rx, Y-ry
     d = np.hypot(dx, dy)*(1+0.25*np.sin(3*np.arctan2(dy, dx)+ang))
@@ -89,7 +89,7 @@ groove = box([W-4+1, 3.8, 2.0]); groove.apply_translation([(W-4-1)/2, -1.9, 1.0-
 plate = difference([plate, groove])
 # wiring hole in the middle of the terrain: hidden under the tank hull
 from shapely.geometry import LineString
-cap = trimesh.creation.extrude_polygon(LineString([(-14, 0), (14, 0)]).buffer(11), 20)
+cap = trimesh.creation.extrude_polygon(LineString([(-10, 0), (10, 0)]).buffer(8), 20)
 cap.apply_translation([W/2, D/2, -5])
 plate = difference([plate, cap])
 for sx, sy in SCREWS:
@@ -114,22 +114,26 @@ for sx, sy in SCREWS:
 notch = box([DOOR_X1-DOOR_X0, WALL+2, H_TRAY-SILL+1]); notch.apply_translation([(DOOR_X0+DOOR_X1)/2, WALL/2-0.5, SILL+(H_TRAY-SILL+1)/2])
 tray = difference([tray, notch])
 fl = box([W, EXT, FLOOR]); fl.apply_translation([W/2, -EXT/2+0.01, FLOOR/2])        # floor ledge the door rests on
-lip = box([W, 1.6, 50]); lip.apply_translation([W/2, -EXT+0.8, 25])                  # outer lip
+lip = box([W, 1.6, 35]); lip.apply_translation([W/2, -EXT+0.8, 17.5])                  # outer lip
 stop = box([4, EXT, H_TRAY]); stop.apply_translation([W-2, -EXT/2+0.01, H_TRAY/2])  # right stop
 tray = union([tray, fl, lip, stop])
-# arched (printable, no bridging) USB/power port on the back wall
+# PIR sensor (HC-SR501: dome ~23 mm) raised on the back wall, dome pokes out through the hole
+pir = cylinder(radius=12.3, height=WALL+6, sections=48)
+pir.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1, 0, 0]))
+pir.apply_translation([W/2, D-WALL/2, 26])
+tray = difference([tray, pir])
+# small arched (no-bridge) USB/power cable port, back wall, low, off to one side
 from shapely.geometry import Polygon
-poly = [(-20,0),(20,0),(20,9),(0,20),(-20,9)]
-port = trimesh.creation.extrude_polygon(Polygon(poly), 12)
+port = trimesh.creation.extrude_polygon(Polygon([(-8,0),(8,0),(8,5),(0,12),(-8,5)]), 12)
 port.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1,0,0]))
-port.apply_translation([W/2, D+1, FLOOR])
+port.apply_translation([W-32, D+1, FLOOR])
 tray = difference([tray, port])
 
 # --- door: slides left along X, pulls out completely. Print flat. ---
 door = box([W-4, DT, H_TRAY-FLOOR-0.2+1.4-0.0]); door.apply_translation([(W-4)/2, -0.4-DT/2, FLOOR+0.2+(H_TRAY-FLOOR+1.2)/2])
 pull = trimesh.creation.extrude_polygon(LineString([(-6, 0), (6, 0)]).buffer(4), 10)
 pull.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1,0,0]))
-pull.apply_translation([22, -0.4, 32])
+pull.apply_translation([22, -0.4, 25])
 door = difference([door, pull])
 
 for name, m in [("tray", tray), ("plate", plate), ("door", door)]:
