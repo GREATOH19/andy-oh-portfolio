@@ -137,3 +137,19 @@ for name, m in [("tray", tray), ("plate", plate), ("door", door)]:
     print(name, "watertight:", m.is_watertight, "volume cm3: %.1f" % (m.volume/1000),
           "bounds:", np.round(m.bounds[1]-m.bounds[0], 1), "tris:", len(m.faces))
     m.export(f"{name}.3mf")
+
+# ---- print orientation + combined file ----
+door.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1, 0, 0]))  # lay flat (3 mm tall)
+door.apply_translation(-door.bounds[0])
+door.export("door.3mf")
+parts = []
+y = 0.0
+for m in (tray.copy(), plate.copy(), door.copy()):
+    m.apply_translation([-m.bounds[0][0], y-m.bounds[0][1], -m.bounds[0][2]])
+    y = m.bounds[1][1] + 10
+    parts.append(m)
+sc = trimesh.Scene()
+for n, m in zip(("tray", "plate", "door"), parts):
+    sc.add_geometry(m, node_name=n, geom_name=n)
+sc.export("t90-terrain-all.3mf")
+print("door printed flat:", np.round(door.bounds[1]-door.bounds[0], 1))
