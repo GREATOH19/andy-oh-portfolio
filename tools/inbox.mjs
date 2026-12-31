@@ -40,6 +40,7 @@ export function readBrief(dir) {
 
 /** Returns ordered list of image file paths; PDFs are rasterised into dir/_pages. */
 export function collectImages(dir) {
+  if (fs.existsSync(path.join(dir, 'images'))) dir = path.join(dir, 'images')
   const out = []
   const pages = path.join(dir, '_pages')
   for (const name of fs.readdirSync(dir).sort()) {

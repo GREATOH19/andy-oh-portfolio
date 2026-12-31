@@ -5,7 +5,7 @@ subtitle: a clipper for haircuts outside the barber chair
 year: "2026"
 cover: 1
 type: Individual
-duration: Fall 2026            # QUESTION: exact weeks?
+duration: Fall 2026
 skills: [User research, Foam modeling, Rhino, Marker rendering, 3D printing]
 material: [Foam, 3D-printed parts, Markers]
 highlights: [User research, Form development, 10 foam prototypes, Mechanism prototyping, Marker rendering]

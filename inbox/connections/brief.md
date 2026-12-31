@@ -5,9 +5,9 @@ subtitle: a push-push latch that locks a sliding housing to a rail
 year: "2026"
 cover: 1                       # TEMP: video frame; replace with a Lightroom hero photo
 type: Individual
-duration: Fall 2026            # QUESTION: weeks 3-4 plus revisions after the final?
+duration: Fall 2026
 skills: [SolidWorks, Mechanism design, 3D printing, Iteration]
-material: [3D-printed parts]   # QUESTION: PETG?
+material: [PETG]
 highlights: [Push-push mechanism, SolidWorks assembly, Print-test iteration]
 hashtags: [industrialdesign, solidworks, mechanism, 3dprinting, risd]
 handle: andy.oh
