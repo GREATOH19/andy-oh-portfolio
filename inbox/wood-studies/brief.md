@@ -19,16 +19,16 @@ Each one is a different way of working wood: bending thin layers over a mold, tu
 
 ## Egg holder
 
-Each rail is three layers of wood bent over a mold I cut from a single block. It pinches in at the middle and opens into two cradles, so an egg sits on each side. The rails nest side by side or close into a triangle. The wooden eggs were turned on the lathe.
+Each rail is three layers of wood bent over a mold I cut from a single block. It pinches in at the middle and opens into two cradles, so an egg sits on each side. The rails nest side by side or close into a triangle. The wooden eggs were turned on the lathe, and I also made a 3D-printed version of the set.
 
-<!-- QUESTION: what is the white printed part in the triangle photo (jig, connector)? -->
 
 ![Egg holder](images/01-egg-cover.jpg)
 
 ![Rails side by side](images/02-egg-rails.jpg)
 ![Three rails, three eggs](images/05-egg-three-eggs.jpg)
+![With the 3D-printed version](images/05b-egg-with-printed.jpg)
 
-![Triangle layout with the printed part](images/03-egg-triangle-jig.jpg)
+![Triangle layout with the 3D-printed version](images/03-egg-triangle-jig.jpg)
 ![Triangle layout](images/04-egg-triangle.jpg)
 
 ![Two rails as a pair](images/06-egg-pair.jpg)
