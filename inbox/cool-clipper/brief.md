@@ -64,8 +64,9 @@ A 3D-printed looks-like model with the blade drum.
 
 ![Final model](images/10-final-model.jpg)
 ![Final model in hand](images/11-final-hand-front.jpg)
-![Final model, side](images/12-final-hand-side.jpg)
+![Final model, palm side](images/12-final-hand-palm.jpg)
 ![Final model, blade end](images/13-final-hand-blade.jpg)
+![Holding it for a stroke cut](images/13b-final-hand-stroke.jpg)
 
 ## Two modes, one tool
 

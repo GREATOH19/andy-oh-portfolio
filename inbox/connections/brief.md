@@ -3,7 +3,7 @@ title: Connections
 slug: connections
 subtitle: a push-push latch that locks a sliding housing to a rail
 year: "2026"
-cover: 1                       # TEMP: video frame; replace with a Lightroom hero photo
+cover: 1
 type: Individual
 duration: Fall 2026
 skills: [SolidWorks, Mechanism design, 3D printing, Iteration]
@@ -39,5 +39,13 @@ After the final review I kept reshaping the ratchet rail until the latch held an
 ![Press to lock](images/04-press-1.jpg)
 ![Press to release](images/05-press-2.jpg)
 ![Slide to a new position](images/06-slide.jpg)
+
+## Final model
+
+The printed latch on its rail. The window in the housing shows the cam track and the bolt.
+
+![Housing on the rail, angled](images/07-angled.jpg)
+![Ratchet window, close up](images/08-window.jpg)
+![Rail and housing](images/09-rail.jpg)
 
 <!-- VIDEO: working demo (Drive: Connections - new rail working demo.mp4), add in Studio -->
